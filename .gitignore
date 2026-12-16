@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[codz]
+.venv/
+.ruff_cache/
+
+# PyInstaller (build_exe.py 產生)
+build/
+dist/
+*.spec
+
+# ── ytv2c ──
+gui_settings.json
+ytv2c.log
+videos/
+cookies*.txt

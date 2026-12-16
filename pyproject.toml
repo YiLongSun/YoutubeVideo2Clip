@@ -1,0 +1,35 @@
+[project]
+name = "ytv2c"
+version = "0.1.0"
+description = "YouTube 影片下載, 手動標記片段 (可加顏色標籤), 剪成精華影片"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    # 圖形介面 + 內建影片播放器 (QtMultimedia, Windows 上自帶 FFmpeg 解碼)
+    "pyside6>=6.10",
+    # [default] 內含 yt-dlp-ejs, 用來解 YouTube 的 JavaScript 挑戰
+    "yt-dlp[default]>=2026.12.12",
+    # yt-dlp 解 YouTube 挑戰需要 JS runtime, 用官方 PyPI 套件免手動安裝
+    "deno>=2.6",
+    # 內含 ffmpeg 執行檔 (剪輯與合併影片音訊用), 不用另外安裝 FFmpeg
+    "imageio-ffmpeg>=0.6",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+# 打包成 exe 用 (build_exe.bat)
+build = ["pyinstaller>=6.17"]
+
+[tool.uv]
+# 這是應用程式, 不打包成套件; 從專案根目錄執行即可 import ytv2c
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# 中文註解 / 字串中的全形字元是刻意的
+ignore = ["RUF001", "RUF002", "RUF003"]

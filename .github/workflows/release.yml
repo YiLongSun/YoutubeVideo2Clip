@@ -1,0 +1,39 @@
+# 推送 v* 標籤 (例如 git tag v0.1.0 && git push origin v0.1.0) 時,
+# 在 GitHub 的 Windows 機器上打包 exe, 並把 zip 附加到同名的 Release。
+# 也可以在 Actions 頁面手動執行 (只產生 artifact, 不建立 Release)。
+name: Build Windows exe
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --group build --locked
+
+      - name: Build exe
+        run: uv run --group build python build_exe.py
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YoutubeVideo2Clip-windows-x64
+          path: dist/*.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
